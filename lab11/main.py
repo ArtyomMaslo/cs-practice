@@ -4,6 +4,13 @@ from pathlib import Path
 
 charts = Path("charts")
 charts.mkdir(exist_ok=True)
+def add_bar_labels(ax, bars):
+    if hasattr(ax, "bar_label"):
+        ax.bar_label(bars)
+    else:
+        for bar in bars:
+            ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height(),
+                    str(int(bar.get_height())), ha="center", va="bottom")
 
 # Задание 1
 days = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"]
@@ -24,7 +31,7 @@ students = [34, 21, 17, 28]
 
 fig, ax = plt.subplots()
 bars = ax.bar(courses, students)
-ax.bar_label(bars)
+add_bar_labels(ax, bars)
 ax.set_ylim(0, 40)
 ax.set_title("Запись на факультативы")
 ax.set_xlabel("Факультатив")
@@ -46,4 +53,37 @@ ax.set_xlabel("Время, мин")
 ax.set_ylabel("Число студентов")
 ax.grid(axis="y")
 fig.savefig(charts / "03_travel_time.png")
+plt.close(fig)
+
+# Задание 4
+study_hours = [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 6]
+test_score = [42, 47, 51, 56, 58, 64, 67, 71, 74, 81]
+
+fig, ax = plt.subplots()
+ax.scatter(study_hours, test_score, s=70, alpha=0.7)
+ax.set_title("Подготовка и результат теста")
+ax.set_xlabel("Подготовка, часы")
+ax.set_ylabel("Баллы")
+fig.savefig(charts / "04_study_score.png")
+plt.close(fig)
+
+# Задание 5
+fig, axes = plt.subplots(1, 2, figsize=(12, 4))
+
+axes[0].plot(days, visitors, marker="o")
+axes[0].set_title("Посещения библиотеки за неделю")
+axes[0].set_xlabel("День недели")
+axes[0].set_ylabel("Посетители, чел.")
+axes[0].grid(True)
+
+bars = axes[1].bar(courses, students)
+add_bar_labels(axes[1], bars)
+axes[1].set_ylim(0, 40)
+axes[1].set_title("Запись на факультативы")
+axes[1].set_xlabel("Факультатив")
+axes[1].set_ylabel("Студенты, чел.")
+
+fig.suptitle("Данные студенческого кампуса")
+fig.tight_layout()
+fig.savefig(charts / "05_two_panels.png")
 plt.close(fig)
