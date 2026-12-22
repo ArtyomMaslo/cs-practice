@@ -30,3 +30,10 @@ for i in range(n):
 print(cnt_all)
 print(cnt_err)
 print(cnt_over)
+
+if cnt_ok > 0:
+    print(f"{max_ok:.1f}")
+    print(f"{sum_ok / cnt_ok:.1f}")
+else:
+    print("0.0")
+    print("0.0")
