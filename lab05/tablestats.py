@@ -13,3 +13,10 @@ def read_rows(lines: list[str]) -> list[dict]:
             continue
         rows.append(dict(zip(header, parts)))
     return rows
+
+def count_types(rows: list[dict]) -> dict:
+    counts = {}
+    for row in rows:
+        kind = row["тип"]
+        counts[kind] = counts.get(kind, 0) + 1
+    return counts
