@@ -76,3 +76,4 @@ transposed = table.T
 print("формы:", numbers.shape, table.shape, transposed.shape)
 # reshape(3, 4) работает, потому что 12 элементов делятся на 3*4=12.
 # reshape(5, 3) вызовет ошибку, потому что 12 не делится на 5*3=15.
+# проверка ветки
