@@ -1,32 +1,28 @@
-limit = float(input())
+porog = float(input())
 n = int(input())
 
-bad = 0
-over = 0
-ok = 0
-total = 0.0
-maxi = 0.0
-first = True
+cnt_all = 0
+cnt_err = 0
+cnt_over = 0
+cnt_ok = 0
+sum_ok = 0.0
+max_ok = None
 
 for i in range(n):
-  s = input()
-  if s == "error":
-    bad = bad + 1
-  else:
-    x = float(s)
-    ok = ok + 1
-    total = total + x
-    if first:
-      maxi = x
-      first = False
-    elif x > maxi:
-      maxi = x
-    if x > limit:
-      over = over + 1
+    s = input().strip()
+    cnt_all = cnt_all + 1
 
-avg = total / ok 
-print(n)
-print(bad)
-print(over)
-print(f"{maxi:.f}")
-print(f"{avg:.f}")
+    if s == "error":
+        cnt_err = cnt_err + 1
+        continue
+
+    temp = float(s)
+
+    if temp > porog:
+        cnt_over = cnt_over + 1
+
+    cnt_ok = cnt_ok + 1
+    sum_ok = sum_ok + temp
+
+    if max_ok is None or temp > max_ok:
+        max_ok = temp
