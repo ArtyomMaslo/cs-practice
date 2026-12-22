@@ -26,3 +26,7 @@ for i in range(n):
 
     if max_ok is None or temp > max_ok:
         max_ok = temp
+
+print(cnt_all)
+print(cnt_err)
+print(cnt_over)
