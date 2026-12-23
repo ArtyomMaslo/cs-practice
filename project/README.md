@@ -15,3 +15,4 @@ py project/src/load_data.py
 py project/src/analysis.py
 py project/src/numpy_block.py
 py project/src/charts.py
+Дашборд DataLens: см. project/dashboard/LINK.txt
