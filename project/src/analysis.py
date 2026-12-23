@@ -58,11 +58,11 @@ def main():
 
     lines = [
         f"Строк в файле: {count_rows(rows)}",
-        f"Общая выручка: {total_sales(rows):.2f} руб.",
+        f"Общая выручка: {total_sales(rows):.2f} USD.",
         f"Самая доходная категория: {best_category(rows)}",
-        f"Выручка в январе: {by_month.get('01', 0.0):.2f} руб.",
-        f"Выручка в регионе East: {by_region.get('East', 0.0):.2f} руб.",
-        f"Средний чек: {avg_check(rows):.2f} руб.",
+        f"Выручка в январе: {by_month.get('01', 0.0):.2f} USD.",
+        f"Выручка в регионе East: {by_region.get('East', 0.0):.2f} USD.",
+        f"Средний чек: {avg_check(rows):.2f} USD.",
     ]
 
     out_path = os.path.join(BASE, "results", "answers.txt")
